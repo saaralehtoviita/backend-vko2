@@ -1,0 +1,13 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Server Programming</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <!--<div th:text="'Päivää ' + ${nimi} + ', ' + ${ika} + ' vuotta'"></div>-->
+    <div th:if ="${ika gt 17}" th:text="'Tervetuloa ' + ${nimi} + '!'"></div>
+    <div th:if="${ika} &lt; 18" th:text="'Olet liian nuori, olet vasta ' + ${ika} + ' vuotta'"></div>
+  </body>
+</html>

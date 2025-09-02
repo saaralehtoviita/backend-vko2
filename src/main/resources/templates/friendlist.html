@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Server Programming</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <h1>Ystäväni</h1>
+    <h3>Nimi</h3>
+
+    <ul>
+        <li th:each="friend: ${friends}"
+        th:text="${friend.firstName} + ' ' + ${friend.lastName}"></li>
+    </ul>
+
+    <!--<p><a th:href="@{/add}">Add friend</a></p>-->
+
+    <h3>Add new friend to list</h3>
+
+    <form th:action="@{/friendlist}" th:object="${friend}" method="post">
+        <p>First name: <input type="text" th:field="*{firstName}" /> </p>
+        <p>Last name: <input type="text" th:field="*{lastName}" /></p>
+	    <p><input type="submit" value="Add friend" /></p>
+    </form>
+
+  </body>
+</html>
